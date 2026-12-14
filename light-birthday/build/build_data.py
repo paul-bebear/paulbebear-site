@@ -13,6 +13,7 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from facts import FACTS
+from overrides import apply as apply_overrides  # hand corrections: spectral types, temperatures, duplicates
 
 # Where the source data was cloned (see README.md in this folder).
 STELLARIUM = os.environ.get('STELLARIUM', os.path.expanduser('~/src/stellarium'))
@@ -232,6 +233,10 @@ for ab in ZOD:
     miss = [v for pl in lines[ab] for v in pl if v not in hip_to_idx]
     if miss:
         print('line stars missing', ab, miss, file=sys.stderr)
+
+# Hand corrections (overrides.py): wrong HYG types, Stellarium's 0.65 B-V fill on hot stars,
+# the Talitha duplicate, Sirius B's distance. Done last so the zodiac indices are renumbered.
+rows, zl = apply_overrides(rows, zl)
 
 out = {'stars': rows, 'zod': zl}
 json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))

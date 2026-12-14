@@ -50,7 +50,7 @@ header{display:grid;gap:4px;margin-bottom:28px}
 /* controls */
 .controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;padding-block:16px;border-block:1px solid var(--rule);margin-bottom:24px}
 .ctl{display:grid;gap:6px;min-width:0}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}
 .seg button{font:500 13px var(--f-data);padding:8px 12px;border:0;background:transparent;color:var(--ink-2);cursor:pointer}
 .seg button+button{border-left:1px solid var(--rule)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -115,7 +115,7 @@ details summary{cursor:pointer;font:500 13px var(--f-data);color:var(--ink-2)}
 
 <div class="wrap">
 <header>
-  <span class="label">Wealth &amp; income concentration · 26 countries · WID 2024 + Forbes live</span>
+  <span class="label">Wealth &amp; income concentration · 26 countries · WID 2024 + Forbes, 12 Oct 2026</span>
   <h1>The Half Line</h1>
   <p class="lede">For each country: the smallest share of adults who together hold <b>half</b> of everything. The lower the number, the more concentrated the country. A half line of 3% means the richest 3% hold as much as the other 97% combined.</p>
 </header>
@@ -126,7 +126,7 @@ details summary{cursor:pointer;font:500 13px var(--f-data);color:var(--ink-2)}
     <div class="seg" id="measure">
       <button type="button" data-m="wealth" aria-pressed="true">Net worth</button>
       <button type="button" data-m="pretax" aria-pressed="false">Income, pre-tax</button>
-      <button type="button" data-m="posttax" aria-pressed="false">Income, after tax</button>
+      <button type="button" data-m="posttax" aria-pressed="false">After taxes &amp; transfers</button>
     </div>
   </div>
   <div class="ctl" id="ctlRemove">
@@ -167,16 +167,16 @@ details summary{cursor:pointer;font:500 13px var(--f-data);color:var(--ink-2)}
   </div>
   <div>
     <h3>What removing billionaires does</h3>
-    <p>The slider takes the country's 10 richest citizens (fewer where Forbes lists fewer), by today's Forbes real-time net worth, and subtracts their fortunes from the very top of the distribution and from the total. The rest of the distribution stays as WID measured it.</p>
+    <p>The slider takes the country's 10 richest citizens (fewer where Forbes lists fewer), by Forbes real-time net worth on 12 October 2026, and subtracts their fortunes from the very top of the distribution and from the total. The rest of the distribution stays as WID measured it.</p>
     <p>The result is usually smaller than people expect. In the US, ten people hold about 2% of household wealth, and the half line moves from 3.4% to 3.6%. The top 1% is 2.6 million adults, so concentration comes from that broad top, not from a handful of names.</p>
   </div>
   <div>
     <h3>What counting public wealth does</h3>
-    <p>Government assets (state firms, land, sovereign funds) minus government debt belong to no individual, so household-wealth statistics leave them out. The toggle hands each adult an equal slice. Norway's oil fund turns it from one of the more concentrated rich countries into the least concentrated by far. Where public wealth is negative (US, UK, Italy), the toggle hands each adult an equal slice of public debt. That makes those countries look <em>more</em> concentrated.</p>
+    <p>Government assets (state firms, land, sovereign funds) minus government debt belong to no individual, so household-wealth statistics leave them out. The toggle hands each adult an equal slice. Norway is already one of the least concentrated countries here (8.8%); counting its oil fund pushes it to 32.5%, the least concentrated by far. Where public wealth is negative (US, UK, Italy), the toggle hands each adult an equal slice of public debt. That makes those countries look <em>more</em> concentrated.</p>
   </div>
   <div>
     <h3>Limits</h3>
-    <p>Distributions are WID 2024 estimates, built from tax records and surveys and calibrated to rich lists. Their quality varies by country (strong for France and the US, modelled for many others). Forbes fortunes are live as of October 2026, two years after the distribution, and count people by citizenship. In three cases (Norway, Netherlands, Chile), the ten fortunes exceed WID's own top 0.001% bracket, so the removal goes deeper than that bracket. Income figures can't be adjusted for billionaires because their annual income isn't published, so the scenarios apply to net worth only.</p>
+    <p>Distributions are WID 2024 estimates, built from tax records and surveys and calibrated to rich lists. Their quality varies by country (strong for France and the US, modelled for many others). For some countries WID's 2024 figure carries forward an older estimate rather than new data. Forbes fortunes are a snapshot from 12 October 2026, two years after the distribution. Forbes counts people by citizenship, while WID counts residents: in Canada, Italy, the Netherlands and Norway, several of the listed fortunes belong to citizens living abroad, so the slider may remove wealth that was never in the national total. In three cases (Norway, Netherlands, Chile), the listed fortunes exceed WID's own top 0.001% bracket, so the removal goes deeper than that bracket. Income figures can't be adjusted for billionaires because their annual income isn't published, so the scenarios apply to net worth only.</p>
   </div>
 </section>
 
@@ -241,7 +241,7 @@ function drawRank(){
   });
   $('#rankLegend').innerHTML = on
     ? `<span><i style="background:var(--panel);border:1.5px solid var(--ink-3)"></i>As measured</span><span><i style="background:var(--accent)"></i>Scenario</span>`
-    : `<span><i style="background:var(--accent)"></i>${{wealth:'Net worth, 2024',pretax:'Pre-tax income, 2024',posttax:'After-tax income, 2024'}[state.m]}</span>`;
+    : `<span><i style="background:var(--accent)"></i>${{wealth:'Net worth, 2024',pretax:'Pre-tax income, 2024',posttax:'Income after taxes and transfers, 2024'}[state.m]}</span>`;
   $('#rankNote').textContent = state.m==='wealth' ? 'Lower = more concentrated. Click a country to see its anatomy.' : 'Lower = more concentrated. Billionaire and public-wealth scenarios apply to net worth only.';
 }
 
@@ -254,7 +254,7 @@ function drawLorenz(host,c){
   const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`Lorenz curve for ${c.name}`},host);
   [0,25,50,75,100].forEach(q=>{el('line',{x1:X(q),x2:X(q),y1:Y(lo),y2:Y(1),stroke:css('--grid')},svg);
     const t=el('text',{x:X(q),y:H-16,'text-anchor':'middle','font-size':10,'font-family':css('--f-data'),fill:css('--ink-3')},svg);t.textContent=q+'%'});
-  const yt=[]; for(let v=lo;v<=1.0001;v+=lo<0?0.25:0.25) yt.push(+v.toFixed(2)); if(!yt.includes(0))yt.push(0);
+  const yt=[0,.25,.5,.75,1]; if(lo<0) yt.unshift(lo);
   yt.forEach(v=>{el('line',{x1:X(0),x2:X(100),y1:Y(v),y2:Y(v),stroke:v===0?css('--ink-3'):css('--grid'),'stroke-width':v===0?1:1},svg);
     const t=el('text',{x:p.l-6,y:Y(v)+3,'text-anchor':'end','font-size':10,'font-family':css('--f-data'),fill:css('--ink-3')},svg);t.textContent=Math.round(v*100)+'%'});
   const xl=el('text',{x:X(50),y:H-2,'text-anchor':'middle','font-size':10,'font-family':css('--f-data'),fill:css('--ink-3')},svg);xl.textContent='adults, poorest → richest';
@@ -279,7 +279,7 @@ function stackBar(parts){
 
 function drawDetail(){
   const c=DATA.find(d=>d.code===state.sel)||DATA[0], m=cur(c), b0=base(c), on=scenarioOn();
-  const what=state.m==='wealth'?'net worth':(state.m==='pretax'?'pre-tax income':'after-tax income');
+  const what=state.m==='wealth'?'net worth':(state.m==='pretax'?'pre-tax income':'income after taxes and transfers');
   const yr=state.m==='wealth'?c.year:c.inc_year;
   let h=`<div><span class="label">${c.name} · ${what} · ${yr}${on?' · scenario':''}</span>
     <p class="headline">The richest <span class="big num">${fmt(m.half,1)}%</span> of adults hold as much ${what} as the other ${fmt(100-m.half,1)}% combined.</p>`;
@@ -291,9 +291,9 @@ function drawDetail(){
   </div>
   <div class="lorenz"><h3>Who holds what</h3><p class="sub" style="margin-bottom:8px">Cumulative share held as you move from the poorest adult to the richest. The dot is the half line.${on?' Grey is as measured, blue is the scenario.':''}</p><div id="lz"></div></div>`;
   if(state.m==='wealth'){
-    const rm=c.rm[state.n];
-    h+=`<div><h3>Richest citizens (Forbes, live)</h3>
-      <p class="sub">${state.n?`Removing ${state.n} ${state.n===1?'person':'people'} takes out $${rm.usd_bn.toLocaleString()}bn, ${fmt(rm.pct,2)}% of all household wealth.`:`Ten people hold $${c.rm[10].usd_bn.toLocaleString()}bn, ${fmt(c.rm[10].pct,2)}% of all household wealth ($${c.H_usd_tn}tn across ${c.adults_m}m adults). Drag the slider to remove them.`}</p>
+    const rm=c.rm[state.n], nB=c.bill.length, nOut=Math.min(state.n,nB);
+    h+=`<div><h3>Richest citizens (Forbes, 12 Oct 2026)</h3>
+      <p class="sub">${state.n?`Removing ${nOut} ${nOut===1?'person':'people'}${state.n>nB?` (Forbes lists only ${nB})`:''} takes out $${rm.usd_bn.toLocaleString()}bn, ${fmt(rm.pct,2)}% of all household wealth.`:`${['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][nB-1]||nB} people hold $${c.rm[10].usd_bn.toLocaleString()}bn, ${fmt(c.rm[10].pct,2)}% of all household wealth ($${c.H_usd_tn}tn across ${c.adults_m}m adults). Drag the slider to remove them.`}</p>
       <ul class="bill">${c.bill.map((p,i)=>`<li class="${i<state.n?'out':''}"><span class="rk num">${i+1}</span><span class="nm">${p.name}</span><span class="num">$${p.usd_bn.toLocaleString(undefined,{maximumFractionDigits:1})}bn</span></li>`).join('')}</ul>
       ${rm.spilled?`<div class="warn">These fortunes exceed WID's top 0.001% bracket ($${c.top_bracket_usd_bn}bn), so part of the removal comes from the next bracket down. Read this one loosely.</div>`:''}</div>`;
   }
@@ -312,7 +312,7 @@ function drawDetail(){
 
 function drawTable(){
   const on=state.m==='wealth';
-  let t=`<thead><tr><th>Country</th><th>Wealth half line</th><th>−10 richest</th><th>+ public</th><th>Pre-tax income</th><th>After-tax income</th><th>Top 1% wealth</th><th>Bottom 50% wealth</th></tr></thead><tbody>`;
+  let t=`<thead><tr><th>Country</th><th>Wealth half line</th><th>−10 richest (or all listed)</th><th>+ public</th><th>Pre-tax income</th><th>Income after taxes and transfers</th><th>Top 1% wealth</th><th>Bottom 50% wealth</th></tr></thead><tbody>`;
   [...DATA].sort((a,b)=>a.wealth.base[0].half-b.wealth.base[0].half).forEach(c=>{const w=c.wealth.base[0];
     t+=`<tr><td>${c.name}</td><td>${fmt(w.half,2)}%</td><td>${fmt(c.wealth.base[10].half,2)}%</td><td>${fmt(c.wealth.pub[0].half,2)}%</td><td>${fmt(c.pretax.half,1)}%</td><td>${fmt(c.posttax.half,1)}%</td><td>${pct(w.top1)}</td><td>${pct(w.b50)}</td></tr>`});
   $('#tbl').innerHTML=t+'</tbody>';

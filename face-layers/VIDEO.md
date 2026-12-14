@@ -73,8 +73,8 @@ On screen: the rebuild at k = 20 next to the meters: 17.6% of the numbers, 99.1%
 **10. Why so few** (0:40)
 On screen: the weight of every layer, relative to the first, on a log scale. Teal is the painting, amber is random noise of the same size. The k = 20 line is marked.
 - Why do so few layers do so much? This chart is the answer. It's the weight of each layer, and each gridline is ten times smaller than the one above.
-- The painting falls off a cliff: a handful of big layers, then a long tail of tiny ones you can drop without noticing.
-- Random noise is the flat amber line. After its first layer every layer matters about as much as the next.
+- The painting keeps falling: by layer 50 its layers are a hundred times smaller than the first.
+- Noise is the amber line. One drop for its average grey, then a long slow slope where no layer stands out.
 
 **11. Noise has no shortcut** (0:35)
 On screen: random noise and its rebuild, with k climbing from 1 to 50, and the "detail kept" numbers for the painting and for noise.
@@ -95,7 +95,7 @@ On screen: the PCA card.
 
 **14. Eigenfaces** (0:30)
 On screen: the eigenfaces card.
-- This page splits one face. In 1987 Sirovich and Kirby did it across hundreds of faces at once, and found a few dozen shared "face ingredients" were enough.
+- This page splits one face. In 1987 Sirovich and Kirby did it across more than a hundred faces at once, and found a few dozen shared "face ingredients" were enough.
 - Turk and Pentland used them for recognition in 1991. Today's face recognition uses neural networks instead, so this is the classic stepping stone, not how your phone does it.
 
 **15. The Netflix Prize** (0:35)
@@ -106,7 +106,7 @@ On screen: the Netflix Prize card.
 
 **16. Removing noise** (0:30)
 On screen: the noise-removal card next to the curve chart.
-- If the signal lives in a few big layers and noise is spread flat across all of them, then dropping the small layers drops mostly noise.
+- If the signal lives in a few big layers and noise is spread thinly across all of them, then dropping the small layers drops mostly noise.
 - Gavish and Donoho worked out exactly where to cut in 2014. It's used in sensors and medical imaging. For everyday photos, dedicated denoisers do better.
 
 **17. The JPEG myth** (0:30)

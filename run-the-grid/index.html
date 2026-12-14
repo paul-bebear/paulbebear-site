@@ -468,7 +468,7 @@ footer .coffee:hover{border-color:var(--ink-3)}
   </div>
   <figure class="herofig" style="margin:0">
     <div class="lab"><span>Electricity demand, peninsular Spain</span><span class="tag">REE, 5&#8209;min data</span></div>
-    <svg id="heroChart" viewBox="0 0 520 260" role="img" aria-label="Line chart of electricity demand in peninsular Spain. On 22 April 2025 demand runs between about 20 and 31 gigawatts. On 28 April it follows a similar shape until 12:30, then falls to zero and climbs back slowly through the evening and night."></svg>
+    <svg id="heroChart" viewBox="0 0 520 260" role="img" aria-label="Line chart of electricity demand in peninsular Spain. On 22 April 2025 demand runs between about 20 and 32 gigawatts. On 28 April it follows a similar shape until 12:30, then falls to zero and climbs back slowly through the evening and night."></svg>
     <figcaption class="cap">Monday 28 April 2025 (teal) against Tuesday 22 April, a normal spring weekday (grey). Demand is what consumers drew, served from the grid. Source: <a href="#s-ree-data">Red Eléctrica</a>.</figcaption>
   </figure>
 </header>
@@ -514,7 +514,7 @@ footer .coffee:hover{border-color:var(--ink-3)}
     <article class="idea">
       <span class="n">Idea 2</span>
       <h3>Frequency is the grid's heartbeat</h3>
-      <p>Alternating current swings back and forth <b>50 times a second</b>, and every big generator spins in step with it. Use more power than is produced and the generators slow down, so frequency falls. Produce too much and it rises. Normal is within <b>±0.2 Hz</b> of 50. <a class="src" href="#s-entsoe-fcr">ENTSO-E</a></p>
+      <p>Alternating current swings back and forth <b>50 times a second</b>, and every big generator spins in step with it. Use more power than is produced and the generators slow down, so frequency falls. Produce too much and it rises. Most of the time it stays within <b>0.05 Hz</b> of 50, and the automatic reserves are sized to hold it within <b>±0.2 Hz</b>. <a class="src" href="#s-sogl">SOGL</a><a class="src" href="#s-entsoe-fcr">ENTSO-E</a></p>
       <div class="viz">
         <svg id="b2" viewBox="0 0 320 120" role="img" aria-label="A spinning generator with its frequency readout"></svg>
         <div class="ctl"><button class="btn ghost sm" type="button" id="b2d">Demand jumps</button><button class="btn ghost sm" type="button" id="b2s">Supply jumps</button><span class="ro num" id="b2v">50.00 Hz</span></div>
@@ -569,7 +569,7 @@ footer .coffee:hover{border-color:var(--ink-3)}
         <tr><td>What it is</td><td>How fast the current swings back and forth</td><td>The electrical pressure on a line</td></tr>
         <tr><td>Where</td><td>One number for the whole connected grid</td><td>Different at every substation</td></tr>
         <tr><td>Set by</td><td>Real power: generation vs demand (MW)</td><td>Mainly reactive power: injected vs absorbed (Mvar)</td></tr>
-        <tr><td>Normal</td><td>50 Hz, within ±0.2</td><td>380–435 kV on Spain's 400 kV grid</td></tr>
+        <tr><td>Normal</td><td>50 Hz; reserves hold it within ±0.2</td><td>380–435 kV on Spain's 400 kV grid</td></tr>
         <tr><td>28 April</td><td>About 50 Hz until the last seconds</td><td><b style="color:var(--ink)">This is what failed first</b></td></tr>
       </tbody>
     </table>
@@ -618,8 +618,9 @@ footer .coffee:hover{border-color:var(--ink-3)}
   <p class="cap">The day runs about 600 times faster than real life; the frequency physics runs at real speed. Spain is treated as an electrical island, which is what it became at 12:33:21 on 28 April. In real life it is tied to the rest of Europe, which shares out any imbalance. A simplified teaching model, not a grid study: see <a href="#model">how it works</a>.</p>
   <h3 style="margin-top:22px">What happens as frequency falls</h3>
   <ul class="thrlist">
-    <li><span class="num">±0.2 Hz</span><span>Normal. Automatic reserves (<button class="t" data-k="fcr">FCR</button>) cover it. <a class="src" href="#s-entsoe-fcr">ENTSO-E</a></span></li>
-    <li><span class="num">49.8 / 50.2</span><span>Alert. Above 50.2 Hz plants cut output automatically (LFSM&#8209;O). <a class="src" href="#s-entsoe-fcr">ENTSO-E</a></span></li>
+    <li><span class="num">±0.05 Hz</span><span>The normal band. Frequency spends most of its time here. <a class="src" href="#s-sogl">SOGL</a></span></li>
+    <li><span class="num">±0.2 Hz</span><span>The range the automatic reserves (<button class="t" data-k="fcr">FCR</button>) are built to hold. Staying more than 0.1 Hz off for five minutes already counts as an alert. <a class="src" href="#s-sogl">SOGL</a><a class="src" href="#s-entsoe-fcr">ENTSO-E</a></span></li>
+    <li><span class="num">49.8 / 50.2</span><span>Outside that range. Above 50.2 Hz plants cut output automatically (LFSM&#8209;O). <a class="src" href="#s-entsoe-fcr">ENTSO-E</a></span></li>
     <li><span class="num">49.5 / 49.3</span><span>Pumped&#8209;storage pumps are disconnected. <a class="src" href="#s-gov">GOV</a></span></li>
     <li><span class="num">49.0 → 48.0</span><span>Six <button class="t" data-k="lfdd">load&#8209;shedding</button> steps, 5% of demand at 49.0 rising to 45% at 48.0. <a class="src" href="#s-gov">GOV</a><a class="src" href="#s-ncer">NC ER</a></span></li>
     <li><span class="num">&lt; 47.5 · &gt; 51.5</span><span>Generators may disconnect: blackout. <a class="src" href="#s-gov">GOV</a><a class="src" href="#s-rfg">RfG</a></span></li>
@@ -748,7 +749,7 @@ footer .coffee:hover{border-color:var(--ink-3)}
 <section class="panel wrap" id="whatif">
   <p class="kicker">Level 2 · what if?</p>
   <h2>Could anything have stopped the cascade?</h2>
-  <p class="intro">These are the changes the reports discuss, each labelled with how confident they are. Switch any on and rerun the last 90 seconds in a <b>toy</b> version of the voltage model above. The toy is tuned to show the reports' reasoning: it can illustrate their conclusions, not test them. The verdict that counts is the reports' own, under the chart.</p>
+  <p class="intro">These are the changes the reports discuss, each labelled with how strongly the reports back it. Switch any on and rerun the last 90 seconds in a <b>toy</b> version of the voltage model above. The toy is tuned to show the reports' reasoning: it can illustrate their conclusions, not test them. The verdict that counts is the reports' own, under the chart.</p>
   <div class="wi">
     <div class="levers" id="levers"></div>
     <div class="wiout">
@@ -781,7 +782,7 @@ footer .coffee:hover{border-color:var(--ink-3)}
   <div class="myths">
     <div class="myth"><div class="claim">A cyberattack <span class="verd f">no evidence</span></div><p>The government ran what the minister called the largest cybersecurity investigation in the country's history. It found <q>no evidence of cyber-incident or cyber-attack</q>, though it did find vulnerabilities. <a class="src" href="#s-gov">GOV</a></p></div>
     <div class="myth"><div class="claim">A rare "atmospheric vibration" <span class="verd f">false</span></div><p>Portugal's grid operator REN denied ever issuing the statement. The weather agency AEMET found no unusual phenomena. EDMO traced the claim to a deleted press alert. <a class="src" href="#s-myth-press">REN · AEMET · EDMO</a></p></div>
-    <div class="myth"><div class="claim">Too much solar <span class="verd p">half true</span></div><p>ENTSO-E's president: <q>It's not about renewables, it's about voltage control.</q> But most units that tripped were inverter&#8209;based, and the fixed power&#8209;factor rule made renewables amplify the voltage rise. It was the rules and settings, not the solar share: on 22 April solar was 51% at 12:30, and nothing happened. <a class="src" href="#s-power">POWER</a><a class="src" href="#s-final">FINAL</a><a class="src" href="#s-maldita">Maldita</a></p></div>
+    <div class="myth"><div class="claim">Too much solar <span class="verd p">half true</span></div><p>Damián Cortinas, chair of ENTSO-E's board, presenting the final report: <q>It's not about renewables, it's about voltage control.</q> But most units that tripped were inverter&#8209;based, and the fixed power&#8209;factor rule made renewables amplify the voltage rise. It was the rules and settings, not the solar share: on 22 April solar was 51% at 12:30, and nothing happened. <a class="src" href="#s-gra">GRA</a><a class="src" href="#s-power">POWER</a><a class="src" href="#s-final">FINAL</a><a class="src" href="#s-maldita">Maldita</a></p></div>
     <div class="myth"><div class="claim">Low inertia <span class="verd f">not the cause</span></div><p>Inertia was above ENTSO-E's recommendation, and the cascade started with frequency at about 50 Hz. The final report's simulations: higher inertia alone would not have avoided the loss of synchronism. <a class="src" href="#s-ree">REE</a><a class="src" href="#s-final">FINAL</a></p></div>
     <div class="myth"><div class="claim">More nuclear would have saved it <span class="verd p">not automatically</span></div><p>3,078.6 MW of nuclear was declared unavailable (refuelling or maintenance); four reactors were connected. Synchronous units, nuclear included, were among those that didn't meet their reactive reference. Spinning machines only help voltage if they absorb reactive power. <a class="src" href="#s-gov">GOV</a><a class="src" href="#s-final">FINAL</a></p></div>
   </div>
@@ -840,7 +841,7 @@ footer .coffee:hover{border-color:var(--ink-3)}
     <tbody>
       <tr><td>Demand, solar PV, solar thermal, wind, other thermal</td><td>REE 5&#8209;minute values for 22 April 2025</td><td><a class="src" href="#s-ree-data">REE data</a></td></tr>
       <tr><td>Inertia constant H</td><td>nuclear 6 s; gas, coal, cogeneration, solar thermal 4 s; hydro and pumped storage 3 s</td><td>Picked inside Kundur's typical ranges (thermal 2.5–10 s, hydro 2–4 s) <a class="src" href="#s-kundur">Kundur</a></td></tr>
-      <tr><td>Rating vs output, S / P</td><td>1.29 for all synchronous units</td><td>Calibrated so 12:30 on 28 April gives H = 2.3 s <a class="src" href="#s-nrel">NREL</a>, inside the 2.21–2.71 s range <a class="src" href="#s-arxiv">ARXIV</a></td></tr>
+      <tr><td>Rating vs output, S / P</td><td>1.29 for all synchronous units</td><td>Calibrated so 12:30 on 28 April gives H = 2.3 s <a class="src" href="#s-nrel">NREL</a>, inside the 2.21–2.71 s range <a class="src" href="#s-arxiv">ARXIV</a>. This system H is all the spinning energy divided by all generation, solar and wind included, which is why it is lower than any single machine's 3 to 6 s.</td></tr>
       <tr><td>Automatic reserve (FCR)</td><td>1,500 MW, fully deployed at ±0.2 Hz, 5 s response</td><td><span class="as">assumption</span> The ±0.2 Hz and 30&#8209;second rules are ENTSO-E's <a class="src" href="#s-entsoe-fcr">ENTSO-E</a>; the size for an islanded Spain is not published</td></tr>
       <tr><td>Load self&#8209;regulation</td><td>1.5% of load per 1% of frequency</td><td>Kundur's typical 1–2% <a class="src" href="#s-kundur">Kundur</a></td></tr>
       <tr><td>Over&#8209;frequency response (LFSM&#8209;O)</td><td>solar and wind cut output above 50.2 Hz, 5% droop</td><td>50.2 Hz from ENTSO-E <a class="src" href="#s-entsoe-fcr">ENTSO-E</a>; 5% droop <span class="as">assumption</span> (EU default)</td></tr>
@@ -904,7 +905,7 @@ footer .coffee:hover{border-color:var(--ink-3)}
         <p><b>Used for:</b> REE's reading of the final report.</p>
         <p class="lic"><b>Terms:</b> REE legal notice.</p></div>
       <div class="s" id="s-aelec"><h3>AELEC (Iberdrola, Endesa, EDP)</h3>
-        <p>As reported by Ara.cat and E&amp;T / Reuters, 2025.</p>
+        <p>As reported by <a href="https://en.ara.cat/economy/the-power-companies-attribute-the-blackout-to-poor-management-by-red-electrica_1_5421076.html" rel="noopener">Ara.cat</a> and E&amp;T / Reuters, 2025.</p>
         <p><b>Used for:</b> the utilities' position.</p>
         <p class="lic"><b>Terms:</b> press reports, paraphrased with short quotes.</p></div>
       <div class="s" id="s-bogas"><h3>El Español, interview with José Bogas</h3>
@@ -927,6 +928,10 @@ footer .coffee:hover{border-color:var(--ink-3)}
         <p>23 March 2026, and pv magazine the same day.</p>
         <p><b>Used for:</b> background on the final report; every figure used was then checked in the report itself.</p>
         <p class="lic"><b>Terms:</b> press, cited.</p></div>
+      <div class="s" id="s-gra"><h3><a href="https://globalrenewablesalliance.org/news/joint-statement-entso-e-final-report-on-iberian-blackout/" rel="noopener">Global Renewables Alliance, joint statement on the final report</a><span class="src">GRA</span></h3>
+        <p>Renewables trade bodies, March 2026, quoting Damián Cortinas, chair of ENTSO-E's board, at the report's presentation.</p>
+        <p><b>Used for:</b> the quote in the "too much solar" myth card.</p>
+        <p class="lic"><b>Terms:</b> press statement, short quote with attribution.</p></div>
       <div class="s" id="s-kundur"><h3>Kundur, <i>Power System Stability and Control</i><span class="src">Kundur</span></h3>
         <p>P. Kundur, McGraw&#8209;Hill, 1994. Table 3.2 (typical inertia constants) and chapter 11 (load self&#8209;regulation).</p>
         <p><b>Used for:</b> the inertia constant of each technology and the load&#8209;damping factor in the model.</p>
@@ -935,7 +940,11 @@ footer .coffee:hover{border-color:var(--ink-3)}
         <p>Annex: automatic low&#8209;frequency demand disconnection for Continental Europe.</p>
         <p><b>Used for:</b> load&#8209;shedding shares: 5% of load at 49.0 Hz, 45% cumulative at 48.0 Hz, at least 6 steps, at most 10% per step.</p>
         <p class="lic"><b>Terms:</b> EU law, © European Union, reuse authorised with acknowledgement.</p></div>
-      <div class="s" id="s-entsoe-fcr"><h3>ENTSO-E, FCR explanatory note and LFSM guidance (NC RfG)</h3>
+      <div class="s" id="s-sogl"><h3><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1485" rel="noopener">Regulation (EU) 2017/1485, system operation guideline</a><span class="src">SOGL</span></h3>
+        <p>The EU rules for running the transmission grid, including the frequency quality targets for each synchronous area.</p>
+        <p><b>Used for:</b> Continental Europe's standard frequency range of ±50 mHz, its maximum steady&#8209;state deviation of 200 mHz, and the alert state: more than 100 mHz off for over five minutes (Article 18, Annex III).</p>
+        <p class="lic"><b>Terms:</b> EU law, © European Union, reuse authorised with acknowledgement.</p></div>
+      <div class="s" id="s-entsoe-fcr"><h3><a href="https://consultations.entsoe.eu/system-operations/synchronous-area-operational-agreement-policy-1-lo/supporting_documents/Article_A1_Explanatory_Note_for_FCR%20Dimensioning.pdf" rel="noopener">ENTSO-E, FCR explanatory note</a> and LFSM guidance (NC RfG)</h3>
         <p>ENTSO-E guidance on frequency containment reserves and limited frequency&#8209;sensitive modes.</p>
         <p><b>Used for:</b> the 3,000 MW reference incident, FCR fully deployed at ±0.2 Hz within 30 s, LFSM activation at 49.8 / 50.2 Hz.</p>
         <p class="lic"><b>Terms:</b> cited.</p></div>
@@ -946,12 +955,12 @@ footer .coffee:hover{border-color:var(--ink-3)}
       <div class="s" id="s-safa"><h3>ENTSO-E, SAFA Policy on Emergency and Restoration</h3>
         <p><b>Used for:</b> Continental Europe's load&#8209;shedding design and reconnection above 49.8 Hz.</p>
         <p class="lic"><b>Terms:</b> cited.</p></div>
-      <div class="s" id="s-nrel"><h3>NREL slides on the Iberian blackout</h3>
-        <p>National Renewable Energy Laboratory, 2025 (docs.nrel.gov 95103).</p>
+      <div class="s" id="s-nrel"><h3><a href="https://docs.nlr.gov/docs/fy25osti/95103.pdf" rel="noopener">NREL slides on the Iberian blackout</a><span class="src">NREL</span></h3>
+        <p>National Renewable Energy Laboratory, <i>April 28th 2025 Iberian Blackout: Analysis of available information</i>, 2025 (NREL/PR-6A40-95103).</p>
         <p><b>Used for:</b> system inertia of 2.3 s at 12:30, against a 2 s floor, used to calibrate the model.</p>
         <p class="lic"><b>Terms:</b> US government work, cited.</p></div>
       <div class="s" id="s-myth-press"><h3>REN, AEMET and EDMO on the "atmospheric" claim</h3>
-        <p>REN statement as reported by AFP and Euronews (April 2025); AEMET (Spanish weather agency) statement; European Digital Media Observatory fact&#8209;check.</p>
+        <p>REN statement as reported by AFP and <a href="https://www.euronews.com/2025/04/29/iberian-peninsula-blackout-sparks-spread-of-false-theories-online" rel="noopener">Euronews</a> (April 2025); AEMET (Spanish weather agency) statement; <a href="https://edmo.eu/publications/disinformation-about-the-blackout-went-around-the-world-impersonated-media-rare-atmospheric-phenomenon-and-russian-networks/" rel="noopener">European Digital Media Observatory fact&#8209;check</a>.</p>
         <p><b>Used for:</b> the atmospheric&#8209;vibration myth card.</p>
         <p class="lic"><b>Terms:</b> press and public statements, paraphrased.</p></div>
       <div class="s" id="s-maldita"><h3>Maldita.es, citing REE</h3>
@@ -1012,7 +1021,7 @@ const GLOSS = {
   pumped: ['Pumped storage', 'Hydro plants that pump water uphill when power is cheap and release it through turbines when it is needed. In pump mode they are big synchronous motors.'],
   fcr: ['FCR', 'Frequency containment reserve: plants that automatically raise or lower output within seconds when frequency moves, fully deployed by 0.2 Hz off 50. In Continental Europe it is sized for a 3,000 MW loss.'],
   swing: ['Swing equation', 'The physics of a grid\'s spinning machines: the gap between power in and power out changes their speed, and so the frequency, at a rate set by how much energy they store.'],
-  h: ['Inertia constant H', 'Stored spinning energy divided by the machine\'s rating, in seconds: how long the stored energy alone could supply full output. Large thermal units are typically 2.5 to 10 s, hydro 2 to 4 s.'],
+  h: ['Inertia constant H', 'Stored spinning energy divided by the machine\'s rating, in seconds: how long the stored energy alone could supply full output. Large thermal units are typically 2.5 to 10 s, hydro 2 to 4 s. For a whole grid, this page divides all the spinning energy by all generation, solar and wind included, so the grid figure (2.3 s at 12:30 on 28 April) is lower than any single machine\'s.'],
   blackstart: ['Black start', 'Restarting a power station with no power from the grid, using its own small generator. Hydro plants are good at it. Interconnections from a neighbour can do the same job.'],
   kv: ['kV', 'Kilovolt, a thousand volts. Spain\'s backbone grid is nominally 400 kV.']
 };
@@ -1530,7 +1539,7 @@ gReset();
     const loss = +$('#inLoss').value, res = $('#inRes').checked, rA = get('#inA'), rB = get('#inB');
     const a = sim(rA, loss, res), b = sim(rB, loss, res); side('A', rA, a); side('B', rB, b);
     const svg = $('#inChart'); svg.innerHTML = '';
-    [[50, 'a', ''], [49.8, 'w', '49.8 alert'], [49.5, 'w', '49.5 pumps disconnected'], [49.0, 'b', '49.0 load shedding begins']].forEach(([f, c, s]) => { if (f < FMIN) return; el('line', { x1: L, x2: W - R, y1: Y(f), y2: Y(f), stroke: c === 'a' ? 'var(--grid)' : c === 'w' ? 'var(--warn)' : 'var(--bad)', 'stroke-dasharray': c === 'a' ? '' : '3 3' }, svg); if (s) el('text', { class: 'tl', x: W - R - 2, y: Y(f) - 3, 'text-anchor': 'end' }, svg).textContent = s; });
+    [[50, 'a', ''], [49.8, 'w', '49.8 reserves fully used'], [49.5, 'w', '49.5 pumps disconnected'], [49.0, 'b', '49.0 load shedding begins']].forEach(([f, c, s]) => { if (f < FMIN) return; el('line', { x1: L, x2: W - R, y1: Y(f), y2: Y(f), stroke: c === 'a' ? 'var(--grid)' : c === 'w' ? 'var(--warn)' : 'var(--bad)', 'stroke-dasharray': c === 'a' ? '' : '3 3' }, svg); if (s) el('text', { class: 'tl', x: W - R - 2, y: Y(f) - 3, 'text-anchor': 'end' }, svg).textContent = s; });
     [48.8, 49.2, 49.6, 50].forEach(f => el('text', { class: 'tk', x: L - 6, y: Y(f) + 3, 'text-anchor': 'end' }, svg).textContent = f.toFixed(1));
     [0, 5, 10, 15, 20].forEach(t => el('text', { class: 'tk', x: X(t), y: H - 8, 'text-anchor': 'middle' }, svg).textContent = t + ' s');
     const tMax = 20 * progress;
@@ -1540,7 +1549,7 @@ gReset();
     const t1 = (s, col) => { const p = s.out[10]; if (tMax >= 1) el('circle', { cx: X(1), cy: Y(p[1]), r: 3.5, fill: col }, svg); };
     t1(a, 'var(--warn)'); t1(b, 'var(--accent)');
     const ratio = a.rocof / b.rocof;
-    $('#inCap').innerHTML = `After 1 second, A has fallen ${(50 - a.out[10][1]).toFixed(2)} Hz and B ${(50 - b.out[10][1]).toFixed(2)} Hz: ${ratio >= 1 ? 'A falls ' + ratio.toFixed(1) + '× faster' : 'B falls ' + (1 / ratio).toFixed(1) + '× faster'}, because the spinning energy differs (${(a.E / 1000).toFixed(0)} vs ${(b.E / 1000).toFixed(0)} GW·s). ${res ? `Lowest point: A ${a.nad.toFixed(2)} Hz, B ${b.nad.toFixed(2)} Hz.` : 'Without reserves, inertia only slows the fall: nothing stops it.'} What matters for a loss in MW is the stored energy in MW·s, so a small night grid with a high H can fall almost as fast as a large midday one. Islanded model, as in Level 1.`;
+    $('#inCap').innerHTML = `After 1 second, A has fallen ${(50 - a.out[10][1]).toFixed(2)} Hz and B ${(50 - b.out[10][1]).toFixed(2)} Hz: ${ratio >= 1 ? 'A falls ' + ratio.toFixed(1) + '× faster' : 'B falls ' + (1 / ratio).toFixed(1) + '× faster'}, because the spinning energy differs (${(a.E / 1000).toFixed(0)} vs ${(b.E / 1000).toFixed(0)} GW·s). ${res ? `Lowest point: A ${a.nad.toFixed(2)} Hz, B ${b.nad.toFixed(2)} Hz.` : 'Without reserves, inertia only slows the fall: nothing stops it.'} What matters for a loss in MW is the stored energy in MW·s, so a small night grid with a high H can fall almost as fast as a large midday one. The lost plant is treated as having no spinning mass of its own, like a solar farm; losing a gas or nuclear unit would also take its stored energy away, so the fall would be a little faster. Islanded model, as in Level 1.`;
   }
   function run(){ cancelAnimationFrame(anim); if (reduceMotion){ draw(1); return; } const t0 = performance.now(); const step = now => { const pr = Math.min(1, (now - t0) / 2500); draw(pr); if (pr < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); }
   $('#inLoss').oninput = e => { $('#inLossV').textContent = fmt(+e.target.value) + ' MW'; e.target.style.setProperty('--p', ((+e.target.value - 250) / 2750 * 100) + '%'); draw(1); };
@@ -1602,14 +1611,14 @@ vReset();
 
 /* ---------- What-if levers: toy cascade on the voltage model ---------- */
 const LEVERS = [
-  ['margin', 'More dynamic reactive-power margin', 'hi', 'High', 'Fast absorbers (plants, condensers, STATCOMs) with headroom to pull voltage down.', 'FINAL simulations: increased reactive power margins could have prevented the collapse.'],
-  ['vc', 'Renewables in voltage-control mode', 'hi', 'High', 'Instead of fixed power factor, so absorption no longer falls with output.', 'FINAL, GOV and REE all point to fixed power factor; allowed since the June 2025 P.O. 7.4.'],
-  ['prot', 'Protection set to the requirements, with delays', 'hi', 'High', 'No plant trips below its required ride-through voltage.', 'FINAL found some settings below the requirements or without delay. It does not say this alone would have prevented the collapse.'],
-  ['reac', 'Automatic shunt reactors', 'md', 'Medium–high', 'Reactors switch in within seconds when voltage rises, instead of by hand over minutes.', 'FINAL recommends automating them.'],
-  ['sync', 'Synchronous units meeting their reference', 'md', 'Medium', 'Units with a voltage duty absorb what P.O. 7.4 asked of them.', 'REE and GOV say they fell short; AELEC disputes it.'],
+  ['margin', 'More dynamic reactive-power margin', 'hi', 'Simulated: could have prevented it', 'Fast absorbers (plants, condensers, STATCOMs) with headroom to pull voltage down.', 'FINAL simulations: increased reactive power margins could have prevented the collapse.'],
+  ['vc', 'Renewables in voltage-control mode', 'md', 'Found as a factor', 'Instead of fixed power factor, so absorption no longer falls with output.', 'FINAL, GOV and REE all point to fixed power factor; allowed since the June 2025 P.O. 7.4.'],
+  ['prot', 'Protection set to the requirements, with delays', 'md', 'Found as a factor', 'No plant trips below its required ride-through voltage.', 'FINAL found some settings below the requirements or without delay. It does not say this alone would have prevented the collapse.'],
+  ['reac', 'Automatic shunt reactors', 'md', 'Found as a factor', 'Reactors switch in within seconds when voltage rises, instead of by hand over minutes.', 'FINAL recommends automating them.'],
+  ['sync', 'Synchronous units meeting their reference', 'ds', 'Found, disputed by the utilities', 'Units with a voltage duty absorb what P.O. 7.4 asked of them.', 'REE and GOV say they fell short; AELEC disputes it.'],
   ['ccgt', 'One more gas plant scheduled the night before', 'ds', 'Disputed', 'Replace the south-west unit that dropped out at 19:47 on the 27th.', 'GOV and AELEC say scheduling mattered; REE says FINAL does not name it as a cause.'],
-  ['hvdc', 'HVDC to France left in AC-emulation', 'lo', 'Low', 'Instead of the fixed 1,000 MW export set at 12:11.', 'Only the arXiv paper argues it. Not modelled in the toy.'],
-  ['inertia', 'More inertia, nothing else', 'no', 'Doesn\'t save it', 'Add spinning mass without changing reactive control.', 'FINAL simulations: even significantly higher inertia would not have avoided the loss of synchronism.']
+  ['hvdc', 'HVDC to France left in AC-emulation', 'lo', 'Argued by one paper', 'Instead of the fixed 1,000 MW export set at 12:11.', 'Only the arXiv paper argues it. Not modelled in the toy.'],
+  ['inertia', 'More inertia, nothing else', 'no', 'Simulated: would not', 'Add spinning mass without changing reactive control.', 'FINAL simulations: even significantly higher inertia would not have avoided the loss of synchronism.']
 ];
 const wiOn = new Set();
 $('#levers').innerHTML = LEVERS.map(l => `<label class="lever"><input type="checkbox" data-lv="${l[0]}"><span class="nm">${l[1]}<span class="conf ${l[2]}">${l[3]}</span></span><span class="ds">${l[4]}</span></label>`).join('');
@@ -1659,6 +1668,7 @@ function wiDraw(progress){
   else if (r.peak >= 435){ v.className = 'verdict mid'; v.innerHTML = `<b>Toy result: it holds, but only just</b>Peak ${r.peak.toFixed(0)} kV, above the 435 kV operating limit${r.trips.length ? `, after ${r.trips.length} trip${r.trips.length > 1 ? 's' : ''} (${fmt(r.lost)} MW)` : ''}. No margin to spare.`; }
   else { v.className = 'verdict ok'; v.innerHTML = `<b>Toy result: voltage holds</b>Peak ${r.peak.toFixed(0)} kV${r.trips.length ? `, after ${r.trips.length} trip${r.trips.length > 1 ? 's' : ''} (${fmt(r.lost)} MW)` : ', with no trips'}.`; }
   const sel = LEVERS.filter(l => wiOn.has(l[0]));
+  if (r.collapse == null && sel.length && !wiOn.has('margin')) v.innerHTML += ` <i>No report says ${sel.length > 1 ? 'these changes' : 'this change'} alone would have been enough.</i>`;
   $('#wiSays').innerHTML = sel.length ? sel.map(l => `<li><b>${l[1]}</b> <span class="conf ${l[2]}">${l[3]}</span><br>${l[5]}</li>`).join('') : '<li>No levers on: this is the toy version of what happened. Switch some on.</li>';
 }
 let wiAnim = 0;

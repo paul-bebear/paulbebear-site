@@ -12,7 +12,7 @@ capex-opex-da/index.html  Capex, Opex and D&A
 not-so-cosmic-cycles/index.html  Not-so-cosmic cycles (when beliefs and habits lock in; 9 tabs, plain-language glossary)
 light-birthday/index.html  Your light-birthday stars (stars whose light left them when you were born; data build in light-birthday/build/)
 run-the-grid/index.html  Run the grid (balance a real Spanish grid day, replay the 28 April 2025 Iberian blackout; research brief in RESEARCH.md, REE data build in build/)
-france-2027/index.html  The 2027 fork (LFI vs RN against the Macron baseline; programme texts, costings and the 14-bracket tax calculator are embedded in the page)
+france-2027/index.html  The 2027 fork (LFI, Nouvelle Énergie and RN against the Macron baseline; programme texts, costings and the 14-bracket tax calculator are embedded in the page)
 face-layers/index.html  Your face in 10 layers (SVD of a photo, in the browser; the SVD runs in face-layers/svd-worker.js, sample paintings in face-layers/samples/; #step-N opens the filming step mode, beat sheet in face-layers/VIDEO.md)
 videos/index.html       Off and on the grid (the video timeline and skill tree; standalone, not in the Work folders; to mark a video as out, add it to POSTED at the top of the script; R or ?rec opens the recording view)
 assets/                 thumbnails (1200x750 webp); cv, indexable, perfil, landed and lorraine are screenshots of the live sites
@@ -36,7 +36,7 @@ Each piece has one source of truth. The site copy is the published version.
 | Not-so-cosmic cycles | built from scripts in a Claude session (template, Gallup/NBER/Damodaran data, logo geometry); the page embeds all data. Glossary terms live in the GLOSS object in the script | /not-so-cosmic-cycles/ |
 | Your light-birthday stars | `light-birthday/index.html` itself. Star data is one embedded line, rebuilt by `light-birthday/build/` (see its README) | /light-birthday/ |
 | Run the grid | `run-the-grid/index.html` itself. REE data is one embedded line, rebuilt by `run-the-grid/build/build.py`; facts trace to `run-the-grid/RESEARCH.md` | /run-the-grid/ |
-| The 2027 fork | `france-2027/index.html` itself. Dated "Updated 19 October 2026"; refresh after LFI's 2027 programme (6 Nov 2026), the RN pension plan and the Cassation ruling on Le Pen | /france-2027/ |
+| The 2027 fork | `france-2027/index.html` itself. Dated "Updated 26 November 2026" (LFI 2027 edition, Lisnard added); refresh after the RN pension plan, Lisnard's pension detail, LFI's full costing and the Cassation ruling on Le Pen | /france-2027/ |
 | Off and on the grid | `videos/index.html` itself. POSTED, UP_NEXT and PAGE at the top of the script drive the timeline and the tree; skills are in RAW. The private planning copy is the Claude artifact 3ZzjcxwRYRmUN9LyrWe8At | /videos/ |
 | Your face in 10 layers | `face-layers/index.html` itself, plus `svd-worker.js` (a port of JAMA's public-domain SVD). No data build: everything is computed from the image in the browser | /face-layers/ |
 

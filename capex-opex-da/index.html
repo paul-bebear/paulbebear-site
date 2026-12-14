@@ -368,7 +368,7 @@ html.rec{font-size:min(4vw,4.4vh)}
       <div class="prose">
         <p data-part="ladder">The P&amp;L runs top to bottom: revenue, minus operating costs, gives <b>EBITDA</b>; minus D&amp;A gives <b>EBIT</b>; minus interest and tax gives <b>net profit</b>.</p>
         <p data-part="above">Opex sits above EBITDA. D&amp;A sits below it. So capitalising moves cost out of EBITDA entirely, and investors, lenders and bonus schemes often watch EBITDA. It also moves the cash out of operating cash flow into investing cash flow, so "operating cash flow" looks better too.</p>
-        <p class="callout" data-part="callout">Total profit over the asset's life is identical either way. Only the timing and the line it sits on change.</p>
+        <p class="callout" data-part="callout">Total cost over the asset's life is identical either way. Only the timing and the line it sits on change.</p>
       </div>
     </section>
 
@@ -383,7 +383,7 @@ html.rec{font-size:min(4vw,4.4vh)}
           <li><b>RAB × WACC</b> pays for the money tied up: the <i>return on</i> capital. Spain sets 6.58% for 2026 to 2031.</li>
           <li><b>Opex</b> is recovered at best, often late or cut by efficiency targets. It earns no return. In Germany it is fixed from a base year, so new opex in another year waits for the next reset.</li>
         </ul>
-        <p data-part="bias">That asymmetry is the <b>capex bias</b>: capitalised spend makes money, expensed spend does not. Regulators fight it with <b>TOTEX</b> (treat all spending alike) or, in Italy, a <b>fixed share</b> of all spending capitalised regardless of its label.</p>
+        <p data-part="bias">That asymmetry is the <b>capex bias</b>: capitalised spend makes money, expensed spend does not. Regulators fight it with <b>TOTEX</b>: one allowance for all spending, capitalised at a rate the regulator sets rather than by the company's own labels, as in Britain and Italy. Spain moves its distributors to a TOTEX path from 2029, and Germany adds an opex adjustment in its next period.</p>
         <p class="callout" data-part="callout">The WACC is not pure margin. It compensates lenders and shareholders. The operator's real gain is the gap between the allowed rate and what its capital actually costs.</p>
       </div>
     </section>
@@ -391,12 +391,12 @@ html.rec{font-size:min(4vw,4.4vh)}
     <section class="deep" id="s-trip">
       <h3>6. Things that catch people out</h3>
       <div class="cards">
-        <div class="card" data-part="ca"><h3>Upkeep is never capex</h3><p>Maintaining an asset you already have is opex. Only spending that adds new capability can be added to the asset, and IAS 38 says that happens "only rarely".</p></div>
+        <div class="card" data-part="ca"><h3>Routine upkeep is not capex</h3><p>Day-to-day servicing of an asset you already have is opex. Replacing a major part of a physical asset can be capitalised. For software the bar is higher: IAS 38 says later spending is added to the asset "only rarely".</p></div>
         <div class="card" data-part="ca"><h3>No relabelling later</h3><p>Once a cost has been expensed it can never be capitalised retroactively (IAS 38 para. 71).</p></div>
         <div class="card" data-part="ca"><h3>Prepayment is not capex</h3><p>Paying in advance for a service creates a short-term asset that unwinds as the service arrives. It never enters D&amp;A.</p></div>
-        <div class="card" data-part="ca"><h3>Internal labour can be capitalised</h3><p>Staff time spent building an asset can go on the balance sheet, which is one reason companies build in-house instead of buying SaaS.</p></div>
-        <div class="card" data-part="cb"><h3>Impairment</h3><p>If an asset loses its value early, the remaining book value is written off in one hit. The risk of capitalising.</p></div>
-        <div class="card" data-part="cb"><h3>Three rulebooks</h3><p>Statutory accounts, tax and the regulator can each use different lives. In Germany the regulator fixes software at 3 to 5 years.</p></div>
+        <div class="card" data-part="ca"><h3>Internal labour can be capitalised</h3><p>Staff time spent building an asset can go on the balance sheet once the project passes the development tests, which is one reason companies build in-house instead of buying SaaS.</p></div>
+        <div class="card" data-part="cb"><h3>Impairment</h3><p>If an asset loses its value early, the book value is written down to what the asset can still recover, in one hit. The risk of capitalising.</p></div>
+        <div class="card" data-part="cb"><h3>Three rulebooks</h3><p>Statutory accounts, tax and the regulator can each use different lives. In Germany the grid-fee ordinance sets software at 3 to 5 years.</p></div>
         <div class="card" data-part="cb"><h3>Commitments stay off the balance sheet</h3><p>A signed but unperformed contract is not a liability, unless it turns loss-making (onerous). Then a provision is booked.</p></div>
         <div class="card" data-part="cb"><h3>EBITDA is not a standard</h3><p>IFRS does not define EBITDA. Each company computes its own, so compare definitions before comparing numbers.</p></div>
       </div>
@@ -421,8 +421,8 @@ html.rec{font-size:min(4vw,4.4vh)}
     <section class="deep" id="check">
       <h3>8. Check yourself</h3>
       <details class="q">
-        <summary>A company buys a perpetual software licence for €1.2m and expects to use it for 4 years. What happens to year-1 EBITDA and net profit?</summary>
-        <p>EBITDA: no change, because the licence is capitalised and amortisation sits below EBITDA. Net profit: down €300k (1.2m ÷ 4), before tax. Cash: down €1.2m in investing cash flow.</p>
+        <summary>A company buys a perpetual software licence for €1.2m and expects to use it for 4 years. What happens to year-1 EBITDA and profit before tax?</summary>
+        <p>EBITDA: no change, because the licence is capitalised and amortisation sits below EBITDA. Profit before tax: down €300k (1.2m ÷ 4). Cash: down €1.2m in investing cash flow.</p>
       </details>
       <details class="q">
         <summary>A German grid operator pays €200k a year for reserved support capacity. Capex or opex, and how is it treated in a year that is not the base year?</summary>
@@ -435,7 +435,7 @@ html.rec{font-size:min(4vw,4.4vh)}
     </section>
   </div>
 
-  <footer>A personal reference. IFRS terms (IAS 16, IAS 36, IAS 37, IAS 38). Regulatory figures as of October 2026: Spain's 6.58% from CNMC Circular 8/2025; German software lives from StromNEV Anlage 1.</footer>
+  <footer>A personal reference. IFRS terms (IAS 16, IAS 36, IAS 37, IAS 38). Regulatory figures as of October 2026: Spain's 6.58% from CNMC Circular 9/2025; German software lives from StromNEV Anlage 1.</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -454,9 +454,9 @@ html.rec{font-size:min(4vw,4.4vh)}
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const fmt = v => {
-    const a = Math.abs(v), s = v < 0 ? "-" : "";
-    if (a >= 1e6) return s + "€" + (a/1e6).toFixed(2).replace(/\.?0+$/,"") + "m";
-    return s + "€" + Math.round(a/1e3) + "k";
+    const a = Math.abs(v), s = v < 0 ? "-" : "", k = Math.round(a/1e3);
+    if (k >= 1000) return s + "€" + (a/1e6).toFixed(2).replace(/\.?0+$/,"") + "m";
+    return s + "€" + k + "k";
   };
 
   // Bar path with 4px rounded top, square at baseline
@@ -616,7 +616,7 @@ html.rec{font-size:min(4vw,4.4vh)}
       </div>`}
       <div class="stats" data-part="stats">
         <div class="stat"><span class="v">${fmt(-amount)} / €0k</span><span class="k">Year-1 EBITDA impact, expensed vs capitalised</span></div>
-        <div class="stat"><span class="v">${fmt(-amount)} / ${fmt(-dep)}</span><span class="k">Year-1 net profit impact (before tax)</span></div>
+        <div class="stat"><span class="v">${fmt(-amount)} / ${fmt(-dep)}</span><span class="k">Year-1 profit before tax impact</span></div>
         <div class="stat"><span class="v">${fmt(-amount)}</span><span class="k">Year-1 cash out, both routes</span></div>
         <div class="stat"><span class="v">${fmt(amount)}</span><span class="k">Total cost over the life, both routes</span></div>
       </div>
@@ -654,7 +654,7 @@ html.rec{font-size:min(4vw,4.4vh)}
     ]);
     return html`
       <h3>Why a grid operator prefers capex</h3>
-      <p class="note" data-part="note">Allowed revenue for a regulated operator, for the same spend booked two ways. Capex comes back as depreciation plus a return on the shrinking balance. Opex comes back once at best, with nothing on top.</p>
+      <p class="note" data-part="note">Allowed revenue for a regulated operator, for the same spend booked two ways. Capex comes back as depreciation plus a return on the shrinking balance. Opex comes back once at best, with nothing on top. The extra is the price of waiting: discounted at the same rate, the capex payments are worth exactly what was spent.</p>
       <div class="formula" data-part="formula"><span class="o">Opex allowance</span> + <span class="c">Depreciation</span> + <span class="r">RAB × WACC</span> = allowed revenue</div>
       <div class="controls" data-part="controls">
         <${Slider} id="r-amt" label="Spend" value=${amount} min=${100000} max=${2000000} step=${50000} onChange=${setAmount} display=${fmt} />
@@ -709,7 +709,7 @@ html.rec{font-size:min(4vw,4.4vh)}
     { t: ["#timing-root"], show: ["stats"], timing: P900, cap: "Year one of the €900k project, booked both ways." },
     { t: ["#s-reg"], show: ["intro", "formula"], cap: "How a regulated grid operator gets paid." },
     { t: ["#reg-root"], show: ["legend", "bars", "stats"], reg: { amount: 900000, life: 3, wacc: 6.58 }, side: true, cap: "Why a grid operator prefers capex." },
-    { t: ["#reg-root"], show: ["controls", "stats", "shortcut"], reg: { amount: 900000, life: 10, wacc: 6.58 }, cap: "The longer the regulatory life, the bigger the return." },
+    { t: ["#reg-root"], show: ["controls", "stats", "shortcut"], reg: { amount: 900000, life: 10, wacc: 6.58 }, cap: "A longer regulatory life pays more in total, for a longer wait." },
     { t: ["#s-reg"], show: ["bias", "callout"], cap: "That asymmetry is the capex bias." },
     { t: ["#s-trip"], show: ["ca"], cap: "Things that catch people out (1 of 2)." },
     { t: ["#s-trip"], show: ["cb"], cap: "Things that catch people out (2 of 2)." },
