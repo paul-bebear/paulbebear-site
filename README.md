@@ -60,6 +60,13 @@ The birth-year box draws a ring of that many light-years around the Sun, names t
 
 The stage is dark in both themes. Phones draw the 1,500 brightest stars. With reduced motion the steps swap without the morph and the sky does not turn.
 
+How it adapts:
+
+- **Short laptop screens (800 px tall or less):** the opening type and spacing tighten so nothing runs under the nav or into the suit buttons.
+- **Upright phones:** text sits above the chart, and each chart starts below its own scene's text, measured live.
+- **Screens under 600 px tall (a phone on its side):** the opening scene only; the other three steps are not shown.
+- **A machine that cannot hold the frame rate:** the canvas drops from double to normal resolution.
+
 In Work, hovering a piece hosted here loads the real page into its thumbnail (fetched, analytics script removed, so previews are not counted as visits), a click grows the thumbnail before the page opens, and "Deal me one" shows a random piece. All of it is skipped when the visitor asks for reduced motion.
 
 ## Adding a piece

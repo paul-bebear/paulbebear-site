@@ -78,6 +78,7 @@ p{margin:0}
 .steps{display:none}
 .js .steps{display:block;margin-top:calc(-1 * max(100svh,600px))}
 .step{height:100svh;min-height:600px}
+.step.tail{height:60svh;min-height:0}
 #dots{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scene{position:absolute;inset:0;display:flex;align-items:center;padding:calc(var(--nav) + 16px) 0 100px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
 .scene.on{opacity:1;visibility:visible;transition:opacity .7s var(--ease) .3s,visibility 0s}
@@ -263,7 +264,7 @@ footer small{color:var(--ink-3);font-size:.88rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* Mobile collapse */
-@media (max-width:860px){
+@media (max-width:860px) and (max-aspect-ratio:3/2){
   .scene{align-items:flex-start;padding:calc(var(--nav) + 4px) 0 84px}
   .scene[data-scene="0"]{align-items:flex-end}
   .copy,.copy.lead{width:100%}
@@ -279,6 +280,8 @@ footer small{color:var(--ink-3);font-size:.88rem}
   .more{margin-top:12px}
   .readout{margin-top:8px}
   .suits-bar{bottom:16px}
+}
+@media (max-width:860px){
   .bio-grid{grid-template-columns:1fr;align-items:start}
   .files.feature{grid-template-columns:1fr}
   .files.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -292,6 +295,32 @@ footer small{color:var(--ink-3);font-size:.88rem}
   .work-head{flex-direction:column;align-items:flex-start}
   .suits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .suits button{justify-content:center;gap:4px;padding:8px 4px;font-size:.82rem}
+}
+/* Short laptop screens: the opening scene tightens so nothing runs under the nav or into the suit buttons */
+@media (min-aspect-ratio:3/2) and (max-height:800px), (min-width:861px) and (max-height:800px){
+  .stage h1{font-size:clamp(1.6rem,6.2vh,3.9rem);max-width:none}
+  .stage h2{font-size:clamp(1.4rem,4.6vh,2.5rem)}
+  .motto{margin-bottom:12px}
+  .stage .sub{margin-top:10px;font-size:1rem;max-width:52ch}
+  .stage.dealt .sub,.help .fact{display:none}
+  .born{margin-top:16px}
+  .help{min-height:3em;margin-top:10px;font-size:.96rem}
+  .ctl{margin-top:10px}
+  .say{min-height:0}
+  .more{margin-top:14px}
+}
+/* Small phones: drop the link out so the chart keeps its room */
+@media (max-width:860px) and (max-aspect-ratio:3/2) and (max-height:700px){
+  .scene:not([data-scene="0"]) .more{display:none}
+  .say{font-size:.93rem}
+}
+/* Very short screens (a phone on its side): the opening scene only */
+@media (max-height:599px){
+  .stage-pin,.js .stage-pin{position:relative;height:100svh;min-height:340px}
+  .js .steps,.suits-bar,.motto,.stage .sub,#sky-ctl,.help .fact{display:none}
+  .scene{padding-bottom:16px}
+}
+@media (max-width:640px){
   .cv-link{padding:14px}
   .cv-link > i:first-child{width:38px;height:38px;font-size:1.2rem}
 }
@@ -405,7 +434,7 @@ footer small{color:var(--ink-3);font-size:.88rem}
         </div>
       </div></div>
     </div>
-    <div class="steps" aria-hidden="true"><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+    <div class="steps" aria-hidden="true"><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step tail"></div></div>
   </section>
 
   <section class="bio">
@@ -782,11 +811,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const HL = [['France', 5.82], ['the United States', 3.37], ['Spain', 6.73], ['South Africa', 0.66], ['the Netherlands', 12.12], ['the United Kingdom', 7.22], ['Germany', 6.43], ['Brazil', 2.53], ['India', 3.33], ['Japan', 6.38], ['Switzerland', 4.87], ['Sweden', 4.77], ['Russia', 1.15], ['China', 3.75], ['Italy', 7.4], ['Mexico', 2.48], ['Denmark', 9.89], ['Norway', 8.78], ['Canada', 5.92], ['Australia', 6.88], ['South Korea', 5.84], ['Chile', 2.5], ['Türkiye', 4.21], ['Indonesia', 6.37], ['Saudi Arabia', 4.65], ['Poland', 5]];
 
   const stage = $('.stage'), pin = $('.stage-pin'), cv = $('#dots'), ctx = cv.getContext('2d');
-  const scenes = [...stage.querySelectorAll('.scene')], steps = [...stage.querySelectorAll('.step')], suitBtns = [...stage.querySelectorAll('.suits button')];
+  const scenes = [...stage.querySelectorAll('.scene')], steps = [...stage.querySelectorAll('.step:not(.tail)')], suitBtns = [...stage.querySelectorAll('.suits button')];
 
   /* ---------- Particles: one per star. Phones draw the 1,500 brightest. ---------- */
   const NS = S.length / 5, RAD = Math.PI / 180;
-  const small = matchMedia('(max-width: 860px)').matches;
+  const small = matchMedia('(max-width: 860px), (max-height: 599px)').matches;
   let ids = Array.from({ length: NS }, (_, i) => i);
   if (small) ids = ids.sort((a, b) => S[a * 5 + 3] - S[b * 5 + 3]).slice(0, 1500).sort((a, b) => a - b);
   const N = ids.length, NP = small ? 1250 : 2500;
@@ -807,7 +836,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const INK = 'rgba(236,238,240,', BG = '11,14,17';
 
   /* ---------- Layout: where each scene puts its dots ---------- */
-  let w = 0, h = 0, L = {}, P = {}, GL = {}, BL = {}, dirty = true;
+  let w = 0, h = 0, L = {}, P = {}, GL = {}, BL = {}, dirty = true, dprCap = 2, slow = 0;
   // Markets: dots per birth-year bar, in proportion to the return
   const sumAbs = RET.reduce((s, v) => s + Math.abs(v), 0);
   const gCount = RET.map(v => Math.max(2, Math.round(Math.abs(v) / sumAbs * N * 0.97)));
@@ -819,23 +848,29 @@ document.addEventListener('DOMContentLoaded', () => {
   const bRowsMax = Math.floor(N * 0.99 / C96.reduce((s, v) => s + v / GWMAX, 0));
   const bSlots = []; C96.forEach((v, c) => { const n = Math.round(v / GWMAX * bRowsMax); for (let r = 0; r < n && bSlots.length < N * 2; r++) bSlots.push(c, r); });
   function measure(){
-    const r = pin.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const r = pin.getBoundingClientRect(), dpr = Math.min(dprCap, devicePixelRatio || 1);
     w = r.width; h = r.height; if (!w || !h) return;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const wide = w > 860, gut = clamp(w * 0.04, 16, 40), wl = Math.max(gut, (w - 1180) / 2 + gut), ww = Math.min(w, 1180) - 2 * gut;
+    const wide = w > 860 || w > h * 1.5, gut = clamp(w * 0.04, 16, 40), wl = Math.max(gut, (w - 1180) / 2 + gut), ww = Math.min(w, 1180) - 2 * gut;
     L.wide = wide;
-    const nr = Math.min(w * 0.34, h * 0.15);   // phones: the ring sits above the words
-    L.sky = wide ? { cx: wl + ww * 0.72, cy: h * 0.52, fit: Math.min(w, h) * 0.6, ring: Math.min(w, h) * 0.3 } : { cx: w * 0.5, cy: 84 + nr, fit: Math.min(w, h) * 0.6, ring: nr };
-    const vx = wl + ww * 0.46;
-    L.viz = wide ? { x: vx, y: 112, w: Math.min(w - gut, wl + ww + 80) - vx, h: h - 112 - 124 } : { x: gut + 36, y: h * 0.5, w: w - 2 * gut - 38, h: h * 0.5 - 92 };
-    const R = L.viz;
+    const edge = n => { const c = scenes[n].querySelector('.copy').getBoundingClientRect(); return [c.top - r.top, c.bottom - r.top]; };
+    // phones: the ring sits in the gap between the nav and the words, however tall the words are
+    const gap = Math.max(96, edge(0)[0] - 76), nr = clamp(gap / 2 - 8, 40, Math.min(w * 0.34, h * 0.15));
+    L.sky = wide ? { cx: wl + ww * 0.72, cy: h * 0.52, fit: Math.min(w, h) * 0.6, ring: Math.min(w, h) * 0.3 } : { cx: w * 0.5, cy: 76 + gap / 2, fit: Math.min(w, h) * 0.6, ring: nr };
+    const vx = wl + Math.max(ww * 0.46, 424 + 60), deskTop = Math.min(112, h * 0.16), deskH = Math.max(120, h - deskTop - 124);
+    // one chart area per scene: on phones each starts below that scene's own text
+    L.v = [null, 1, 2, 3].map(n => { if (!n) return null; if (wide) return { x: vx, y: deskTop, w: Math.min(w - gut, wl + ww + 80) - vx, h: deskH };
+      const y = Math.max(h * 0.46, edge(n)[1] + 20); return { x: gut + 36, y, w: w - 2 * gut - 38, h: Math.max(110, h - 92 - y) }; });
+    let R = L.v[1];
     // people: a grid filled column by column, so the richest are the left columns
     const cols = Math.ceil(Math.sqrt(NP * R.w / R.h)), rows = Math.ceil(NP / cols), pitch = Math.min(R.w / cols, R.h / rows);
     P = { cols, rows, pitch, x0: R.x + (R.w - cols * pitch) / 2, y0: R.y + (R.h - rows * pitch) / 2, r: clamp(pitch * 0.3, 0.9, 3.4) };
+    R = L.v[2];
     const gh = R.h - 26, sv = gh / (rowsPos + rowsNeg), bw = R.w / RET.length, dx = Math.min(bw * 0.22, 3.4);
     GL = { sv, bw, dx, zero: R.y + rowsPos * sv, r: clamp(Math.min(dx * 0.85, sv * 0.44), 0.8, 2.6), h: gh };
-    const bx = R.w / 96, by = gh / bRowsMax;
-    BL = { bx, by, base: R.y + gh, r: clamp(Math.min(bx, by) * 0.3, 0.8, 2.8), h: gh };
+    R = L.v[3];
+    const bh = R.h - 26, bx = R.w / 96, by = bh / bRowsMax;
+    BL = { bx, by, base: R.y + bh, r: clamp(Math.min(bx, by) * 0.3, 0.8, 2.8), h: bh };
     dirty = true;
   }
 
@@ -877,7 +912,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   function gensTarget(){
-    const sel = year - 1937, R = L.viz;
+    const sel = year - 1937, R = L.v[2];
     for (let i = 0; i < N; i++) {
       const k = slot[i];
       if (k < 0) { tx[i] = fx[i]; ty[i] = fy[i]; tr[i] = fr[i]; ta[i] = 0; tc[i] = WHITE; continue; }
@@ -887,7 +922,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
   function blackTarget(){
-    const R = L.viz, cc = bkCur / 3;
+    const R = L.v[3], cc = bkCur / 3;
     for (let i = 0; i < N; i++) {
       const k = slot[i];
       if (k < 0) { tx[i] = fx[i]; ty[i] = fy[i]; tr[i] = fr[i]; ta[i] = 0; tc[i] = WHITE; continue; }
@@ -908,6 +943,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Drawing ---------- */
   const label = (t, x, y, a, align, col) => { ctx.globalAlpha = a; ctx.fillStyle = col || INK + '.62)'; ctx.textAlign = align || 'left'; ctx.fillText(t, x, y); };
   const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const pill = (x, y, pw, ph, rr) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, pw, ph, rr) : ctx.rect(x, y, pw, ph); ctx.fill(); };
   const hhmm = i => String(Math.floor(i / 12)).padStart(2, '0') + ':' + String(i % 12 * 5).padStart(2, '0');
   function draw(){
     ctx.clearRect(0, 0, w, h);
@@ -925,7 +961,7 @@ document.addEventListener('DOMContentLoaded', () => {
       for (const i of bright) { if (pc[i] > 5) continue; ctx.globalAlpha = pa[i] * 0.14 * skyA; ctx.fillStyle = PAL[pc[i]]; ctx.beginPath(); ctx.arc(px[i], py[i], pr[i] * 3.2, 0, 6.2832); ctx.fill(); }
     }
     ctx.globalAlpha = 1; ctx.font = '500 11px "Geist Mono", ui-monospace, monospace'; ctx.textBaseline = 'alphabetic'; ctx.lineWidth = 1;
-    const R = L.viz;
+    let R;
     if (skyA > 0.02) {
       const k = L.sky, a = skyA * dealtA;
       if (a > 0.02) {
@@ -941,7 +977,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const tw = ctx.measureText(name).width + 14;
           let lx = sx + 14; if (lx + tw > w - 6) lx = sx - 14 - tw;
           const ly = clamp(sy, 80, h - 20);
-          ctx.fillStyle = `rgba(${BG},.86)`; ctx.beginPath(); ctx.roundRect(lx, ly - 12, tw, 24, 12); ctx.fill();
+          ctx.fillStyle = `rgba(${BG},.86)`; pill(lx, ly - 12, tw, 24, 12);
           ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.fillText(name, lx + 7, ly + 4.5);
           ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
         }
@@ -959,7 +995,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
     }
     if (vizA[2] > 0.02) {
-      const a = vizA[2], sel = year - 1937, v = RET[sel];
+      const a = vizA[2], sel = year - 1937, v = RET[sel]; R = L.v[2];
       ctx.strokeStyle = INK + '.22)'; ctx.globalAlpha = a; line(R.x, GL.zero, R.x + R.w, GL.zero);
       [[0, '0%'], [10, '+10%'], [20, '+20%']].forEach(([p, t]) => label(t, R.x - 8, GL.zero - p * gUnit * GL.sv + 4, a, 'right'));
       [1940, 1960, 1980, 2000].forEach(b => label('born ' + b, R.x + (b - 1937 + 0.5) * GL.bw, R.y + GL.h + 20, a, 'center'));
@@ -967,11 +1003,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const t = (v > 0 ? '+' : '') + v.toFixed(1) + '%', lx = clamp(R.x + (sel + 0.5) * GL.bw, R.x + 26, R.x + R.w - 26), ly = GL.zero - Math.ceil(gCount[sel] / 2) * GL.sv * (v >= 0 ? 1 : 0) - 16;
         ctx.font = '600 13px Geist, system-ui, sans-serif';
         const tw = ctx.measureText(t).width + 14;
-        ctx.globalAlpha = a; ctx.fillStyle = `rgba(${BG},.9)`; ctx.beginPath(); ctx.roundRect(lx - tw / 2, ly - 12, tw, 22, 11); ctx.fill();
+        ctx.globalAlpha = a; ctx.fillStyle = `rgba(${BG},.9)`; pill(lx - tw / 2, ly - 12, tw, 22, 11);
         label(t, lx, ly + 4, a, 'center', PAL[ACC]); ctx.font = '500 11px "Geist Mono", ui-monospace, monospace';
       }
     }
     if (vizA[3] > 0.02) {
+      R = L.v[3];
       const a = vizA[3], yOf = gw => BL.base - gw / GWMAX * BL.h, xOf = i => R.x + (i + 0.5) / 288 * R.w;
       ctx.strokeStyle = INK + '.22)'; ctx.globalAlpha = a; line(R.x, BL.base, R.x + R.w, BL.base);
       [10, 20, 30].forEach(gw => label(gw + ' GW', R.x - 8, yOf(gw) + 4, a, 'right'));
@@ -1001,7 +1038,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function frame(ms){
     raf = requestAnimationFrame(frame);
-    const now = ms / 1000, dt = Math.min(0.25, now - last || 0.016); last = now;
+    const now = ms / 1000, raw = now - last, dt = Math.min(0.25, raw || 0.016); last = now;
+    // a machine that cannot keep up draws at normal instead of double resolution; gaps from a hidden tab do not count
+    if (dprCap > 1 && raw < 0.25) { slow = raw > 0.03 ? slow + 1 : Math.max(0, slow - 1); if (slow > 90) { dprCap = 1; measure(); } }
     const moving = tweens(dt), morphing = now < morph.end, cascade = scene === 1 && now - hlAt < 1.2;
     if (!(dirty || moving || morphing || cascade || (scene === 0 && !reduce))) return;
     dirty = false;
@@ -1044,6 +1083,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   pin.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || scene) return; ptx = e.clientX / w - 0.5; pty = e.clientY / h - 0.5; });
   new ResizeObserver(() => { measure(); aim(true); }).observe(pin);
+  let copyRaf = 0;
+  const copyRO = new ResizeObserver(() => { if (L.wide || copyRaf) return; copyRaf = requestAnimationFrame(() => { copyRaf = 0; measure(); aim(false); }); });
+  scenes.forEach(sc => copyRO.observe(sc.querySelector('.copy')));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { dirty = true; });
 
   /* ---------- Birth year: the sky, the Markets scene and two Work pieces answer to it ---------- */
