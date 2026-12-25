@@ -1203,6 +1203,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderCurr
 let rz; let lastW = innerWidth; addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(renderCurrent, 120); });
 
 renderHero();
+// The home page links here with #born=YYYY; select() below then replaces the hash with the tab id, so the year does not stay in the URL.
+const bornLink = +(location.hash.match(/^#born=(\d{4})$/) || [])[1];
+if (bornLink >= +$('#birth').min && bornLink <= +$('#birth').max) setBirth(bornLink);
 const start = location.hash.slice(1);
 select(RENDER[start] ? start : 'window');
 </script>

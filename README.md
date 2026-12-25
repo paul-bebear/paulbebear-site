@@ -3,7 +3,7 @@
 Static site. No build step. Vercel serves the folder as-is.
 
 ```
-index.html              home: about-me hero, bio, Work (six folders that pan sideways as you scroll), CV links
+index.html              home: full-screen stage of dots (stars, money, markets, grids) with a birth-year box, bio, Work (six folders that pan sideways as you scroll), CV links
 half-line/index.html    The Half Line
 premium-ladder/index.html  The Premium Ladder (companion to The Half Line)
 bottom-wage/index.html  The Bottom Wage (minimum wage vs real bottom wage, 8 US cities)
@@ -43,6 +43,24 @@ Each piece has one source of truth. The site copy is the published version.
 When a piece changes: replace its `index.html` here, refresh the thumbnail if the top of the page changed, commit, push. Vercel redeploys in about a minute. URLs never change.
 
 Local fix carried in the site copy: `capex-opex-da` has `align-content:start` on `.branch` (the "No" tag stretched into a tall pill). Re-apply it if the page is replaced, or fix it in the artifact.
+
+## The home page stage
+The page opens on a full-screen night scene that stays pinned while four steps scroll past. One canvas of dots re-forms at each step, and the motto's four suits name the steps:
+
+| Step | The dots are | Comes from |
+|---|---|---|
+| Stars | every star within 104 light-years whose distance is known to within 5 ly | `light-birthday` (`S`, and `NAMED` for the bright, well-measured ones) |
+| Money | 2,500 adults, to guess a country's half line | `half-line` (`HL`: `wealth.base[0].half`) |
+| Markets | the S&P 500's real return over ages 18 to 25, one column per birth year | `not-so-cosmic-cycles` (`RET`: `windowInfo(year).real`, 1937 to 2007) |
+| Grids | Spain's demand on 28 April 2025, against 22 April | `run-the-grid/build/data.json` (`D28`, `D22`, in hundreds of MW) |
+
+Those constants sit at the top of the last script block in `index.html`. If a piece's data changes, refresh them there.
+
+The birth-year box draws a ring of that many light-years around the Sun, names the star whose light from that year is arriving now, sets the Markets step, rewrites the light-birthday and Not-so-cosmic cycles blurbs in Work, and links to `not-so-cosmic-cycles/#born=YYYY` (that page reads the hash, then drops it). The year is kept in the browser's localStorage as `pb-born` and never sent anywhere.
+
+The stage is dark in both themes. Phones draw the 1,500 brightest stars. With reduced motion the steps swap without the morph and the sky does not turn.
+
+In Work, hovering a piece hosted here loads the real page into its thumbnail (fetched, analytics script removed, so previews are not counted as visits), a click grows the thumbnail before the page opens, and "Deal me one" shows a random piece. All of it is skipped when the visitor asks for reduced motion.
 
 ## Adding a piece
 Everything lives on the home page now, in one of five folders inside the Work section: Explore (discovery tools), Learn (explainers), Just for fun, Apps, For work. There is no archive page any more (/archive redirects to /#work).
