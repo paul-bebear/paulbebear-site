@@ -67,6 +67,8 @@ How it adapts:
 - **Screens under 600 px tall (a phone on its side):** the opening scene only; the other three steps are not shown.
 - **A machine that cannot hold the frame rate:** the canvas drops from double to normal resolution.
 
+The link-preview image for the home page is `assets/og/home.jpg`, a 1200x750 screenshot of the opening with a birth year entered. Retake it if the opening changes.
+
 In Work, hovering a piece hosted here loads the real page into its thumbnail (fetched, analytics script removed, so previews are not counted as visits), a click grows the thumbnail before the page opens, and "Deal me one" shows a random piece. All of it is skipped when the visitor asks for reduced motion.
 
 ## Adding a piece
