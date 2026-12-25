@@ -604,7 +604,7 @@ html.filming #stage .slide{grid-template-columns:minmax(0,1fr)}
 <!-- CURVE -->
 <section class="panel wrap" id="curve">
   <h2>Why a few layers carry most of a face</h2>
-  <p class="intro">This chart is the importance of each layer: its singular value &sigma;, relative to the first. The scale is logarithmic: each gridline is ten times smaller than the one above. A face falls off a cliff. A few big layers, then a long tail of tiny ones you can drop without noticing. <b>Random noise</b> is different: after its first layer, which is just its average grey, every layer matters about as much as the next. There's no shortcut, so noise can't be compressed.</p>
+  <p class="intro">This chart is the importance of each layer: its singular value &sigma;, relative to the first. The scale is logarithmic: each gridline is ten times smaller than the one above. A face keeps falling: a few big layers, then a long tail of tiny ones you can drop without noticing. <b>Random noise</b> is different: after its first layer, which is just its average grey, the rest shrink slowly and steadily, with no point where the important ones stop. There's no shortcut, so noise can't be compressed.</p>
   <div class="chart" id="chartBox">
     <canvas id="chart" role="img" aria-label="Singular values of your image and of random noise, on a log scale, with the current k marked"></canvas>
   </div>
@@ -615,8 +615,8 @@ html.filming #stage .slide{grid-template-columns:minmax(0,1fr)}
   </div>
   <div class="stats" id="curveStats">
     <div class="stat"><div class="k">Layers kept</div><div class="v num" id="cK">&ndash;</div><div class="s" id="cKs"></div></div>
-    <div class="stat"><div class="k">Your image: detail kept beyond layer 1</div><div class="v num" id="cFace">&ndash;</div><div class="s">Share of the energy in layers 2 and up that the first k layers keep.</div></div>
-    <div class="stat"><div class="k">Noise: detail kept beyond layer 1</div><div class="v num w" id="cNoise">&ndash;</div><div class="s">Same measure for noise. It grows in a straight-ish line: every layer is worth about the same.</div></div>
+    <div class="stat"><div class="k">Your image: detail kept beyond layer 1 (greyscale)</div><div class="v num" id="cFace">&ndash;</div><div class="s">Share of the energy in layers 2 and up that the first k layers keep.</div></div>
+    <div class="stat"><div class="k">Noise: detail kept beyond layer 1 (greyscale)</div><div class="v num w" id="cNoise">&ndash;</div><div class="s">Same measure for noise. It climbs slowly, with no early jump: a quarter of the layers keep only about half.</div></div>
   </div>
   <div class="noisepair" id="noisePair">
     <div class="frame"><canvas id="noiseOrig" width="205" height="256" role="img" aria-label="Random noise"></canvas><span class="tag">noise</span></div>
@@ -704,7 +704,7 @@ html.filming #stage .slide{grid-template-columns:minmax(0,1fr)}
     <div class="card" id="cardDenoise">
       <div class="tagline">Signal processing</div>
       <h3>Removing noise</h3>
-      <p>If the signal lives in a few big layers and noise is spread evenly across all of them (the flat amber line above), then throwing away the small layers throws away mostly noise. Gavish and Donoho worked out exactly where to cut: for an n&times;n table with noise of known size &sigma;, keep the singular values above (4/&radic;3)&middot;&radic;n&middot;&sigma; and drop the rest. Used in sensors, medical imaging and data cleaning. For everyday photos, dedicated denoisers do better.</p>
+      <p>If the signal lives in a few big layers and noise is spread thinly across all of them (the slow amber slope above), then throwing away the small layers throws away mostly noise. Gavish and Donoho worked out exactly where to cut: for an n&times;n table with noise of known size &sigma;, keep the singular values above (4/&radic;3)&middot;&radic;n&middot;&sigma; and drop the rest. Used in sensors, medical imaging and data cleaning. For everyday photos, dedicated denoisers do better.</p>
       <p class="src">Gavish and Donoho (2014), <a href="https://doi.org/10.1109/TIT.2014.2323359" rel="noopener">IEEE Trans. Information Theory</a>.</p>
     </div>
     <div class="card myth" id="cardJpeg">
@@ -736,7 +736,7 @@ html.filming #stage .slide{grid-template-columns:minmax(0,1fr)}
     <div class="term"><span class="sym">&Sigma;</span><span class="lbl">weights, biggest first</span></div>
     <div class="term"><span class="sym">V<sup>T</sup></span><span class="lbl">rows: patterns across the image</span></div>
   </div>
-  <p>U and V are <button class="t" data-k="orthogonal">orthogonal</button>: their columns are at right angles to each other and have length 1, so they only turn things, never stretch them. All the stretching is in &Sigma;, a diagonal list of <button class="t" data-k="sv">singular values</button> &sigma;<sub>1</sub> &ge; &sigma;<sub>2</sub> &ge; &hellip; &ge; 0. Multiply it out and the same thing reads as a sum of layers:</p>
+  <p>U and V are <button class="t" data-k="orthogonal">orthogonal</button>: their columns are at right angles to each other and have length 1, so they only turn (or flip) things, never stretch them. All the stretching is in &Sigma;, a diagonal list of <button class="t" data-k="sv">singular values</button> &sigma;<sub>1</sub> &ge; &sigma;<sub>2</sub> &ge; &hellip; &ge; 0. Multiply it out and the same thing reads as a sum of layers:</p>
   <div class="formula sum" aria-label="A equals sigma 1 u 1 v 1 transpose plus sigma 2 u 2 v 2 transpose and so on">
     <div class="term"><span class="sym">A</span></div><span class="op">=</span>
     <div class="term"><span class="sym">&sigma;<sub>1</sub>u<sub>1</sub>v<sub>1</sub><sup>T</sup></span><span class="lbl">layer 1</span></div><span class="op">+</span>
@@ -788,7 +788,7 @@ html.filming #stage .slide{grid-template-columns:minmax(0,1fr)}
       <div class="sub">Maths and algorithm</div>
       <div class="src"><h3><a href="https://math.nist.gov/javanumerics/jama/" rel="noopener">JAMA: A Java Matrix Package, version 1.0.3</a></h3>
         <p>Hicklin, Moler, Webb, Boisvert, Miller, Pozo and Remington; The MathWorks and NIST.</p>
-        <p><b>Used for:</b> the SVD algorithm, ported line by line to JavaScript in <a href="https://github.com/paul-bebear/paulbebear-site/blob/main/face-layers/svd-worker.js" rel="noopener">svd-worker.js</a>, with one added guard for numbers too small for the computer to divide by. Checked against NumPy: singular values agree to about 15 decimal places.</p>
+        <p><b>Used for:</b> the SVD algorithm, ported line by line to JavaScript in <a href="https://github.com/paul-bebear/paulbebear-site/blob/main/face-layers/svd-worker.js" rel="noopener">svd-worker.js</a>, with one added guard for numbers too small for the computer to divide by. Checked against NumPy: singular values agree to about 15 significant digits.</p>
         <p class="lic"><b>Licence:</b> released to the public domain by its authors.</p></div>
       <div class="src"><h3><a href="https://doi.org/10.1007/BF02163027" rel="noopener">Golub and Reinsch (1970)</a></h3>
         <p>"Singular value decomposition and least squares solutions", <i>Numerische Mathematik</i> 14, 403&ndash;420. Builds on Golub and Kahan (1965), <a href="https://doi.org/10.1137/0702016" rel="noopener">SIAM J. Numerical Analysis</a>.</p>
@@ -920,7 +920,7 @@ const GLOSS = {
   determinant: ['Determinant', 'How much a 2×2 matrix scales areas. Negative means the picture is mirrored; zero means it is squashed flat onto a line.'],
   pca: ['Principal components', 'The directions in a dataset along which it varies most, in order. Found with the SVD of the data table after subtracting each column\'s average.'],
   dct: ['Discrete cosine transform (DCT)', 'Rewrites a block of pixels as a mix of fixed wave patterns. JPEG keeps the strong waves and rounds off the weak ones. The patterns are the same for every image, so they never need storing.'],
-  noise: ['Random noise', 'An image where every pixel is an independent random number. It has no shapes, so no layer is more important than another.']
+  noise: ['Random noise', 'An image where every pixel is an independent random number. It has no shapes, so after the first layer (its average grey) no small group of layers stands out.']
 };
 const pop = $('#pop'); let popFor = null;
 function showPop(btn){
@@ -1408,6 +1408,7 @@ function describeM(){
   const ortho = Math.abs(a * a + c * c - 1) < 0.02 && Math.abs(b * b + d * d - 1) < 0.02 && Math.abs(a * b + c * d) < 0.02;
   let what;
   if (Math.abs(a - 1) < 1e-9 && Math.abs(d - 1) < 1e-9 && Math.abs(b) < 1e-9 && Math.abs(c) < 1e-9) what = '<b>The identity.</b> Every point stays put.';
+  else if (Math.abs(a) < 1e-9 && Math.abs(b) < 1e-9 && Math.abs(c) < 1e-9 && Math.abs(d) < 1e-9) what = '<b>Rank 0.</b> The whole plane is squashed to a single point. Nothing of the picture is left.';
   else if (Math.abs(det) < 0.02) what = '<b>Rank 1.</b> The whole plane is squashed onto a line. Information is lost: you can\'t undo it.';
   else if (ortho && det > 0) what = '<b>A pure rotation.</b> Lengths and angles are kept: this matrix is <button class="t" data-k="orthogonal">orthogonal</button>.';
   else if (ortho) what = '<b>A mirror.</b> Lengths and angles are kept, but the picture is flipped.';
@@ -1691,7 +1692,7 @@ const STEPS = [
     cap: () => S.ready ? `${Math.min(20, S.r)} layers: ${pct(storeFrac(Math.min(20, S.r)))} of the numbers.` : 'Counting the numbers.',
     sub: 'Each layer costs one column, one row and one weight: k &times; (m + n + 1) numbers.', go(){ animateK(20, 900); } },
   { key: 'curve', home: '#curve', title: 'Why so few', show: ['#chartBox', '#chartLeg'], l: 'chart',
-    cap: 'A face falls off a cliff: a few big layers, then a long tail.',
+    cap: 'A face keeps falling: a few big layers, then a long tail.',
     sub: 'The weight &sigma; of each layer, relative to the first, on a log scale: each gridline is ten times smaller.', go(){ animateK(20, 600); } },
   { key: 'noise', home: '#curve', title: 'Noise has no shortcut', show: ['#noisePair', '#curveStats'], l: 'noise',
     cap: 'Random noise never appears. It just gets slowly less wrong.', go(){ animateK(Math.min(50, S.r), 6000, 1, 800); } },

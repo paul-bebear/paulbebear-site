@@ -18,6 +18,7 @@ Every source behind the page, with its licence and what it is used for. The page
 | [Ballesteros 2012](https://doi.org/10.1209/0295-5075/97/34008), EPL 97, 34008 | Temperature from B-V (in the page code) | Published formula, cited |
 | [Mitchell Charity, blackbody colours](http://www.vendian.org/mncharity/dir3/blackbody/) | Star colour from temperature (in the page code) | Published table, used with credit |
 | [IAU Working Group on Star Names](https://www.iau.org/public/themes/naming_stars/) | Proper names (via HYG); IAU constellation boundaries for the Sun's zodiac dates | Names standardised by the IAU, credited |
+| `overrides.py`: published spectral types and measured temperatures (papers cited per star, via each star's Wikipedia infobox) | Corrected type, B-V and temperature for 12 bright stars the catalogues get wrong; drops the duplicate Talitha row; gives Sirius B Sirius A's distance | Published measurements, cited |
 | `facts.py`, written by hand from NASA, ESA and ESO press material | One-line facts | Original text, CC BY-SA 4.0 |
 | [Geist and Geist Mono](https://vercel.com/font), via Google Fonts | Typefaces | SIL Open Font License 1.1 |
 
@@ -38,6 +39,8 @@ python3 inject.py                                                          # put
 ```
 
 Needs Python 3 with numpy and pandas. If Stellarium renames its catalogue files (the `v0_NN` suffix changes between releases), the glob in `load_stellarium()` still picks them up; check the printed counts (3,795 stars within 120 ly as of October 2026).
+
+`build_data.py` applies `overrides.py` last, so the corrections survive a rebuild. The November 2026 corrections were applied to the embedded data with the same `overrides.apply()` (the catalogues were not re-downloaded), so a full rebuild may also pick up Stellarium or HYG changes.
 
 ## What gets selected
 

@@ -34,7 +34,7 @@ Pilot video 2. A guided tour of this page, in the page's own order. About 9 minu
 | 16 | Part 2 §5: the capex bias, and "the WACC is not pure margin" | 0:30 |
 | 17 | Things that catch people out, 1 to 4 | 0:35 |
 | 18 | Things that catch people out, 5 to 8 | 0:35 |
-| 19 | "Total profit is identical either way", plus the sources | 0:20 |
+| 19 | "Total cost is identical either way", plus the sources | 0:20 |
 | | | **≈ 9:00** |
 
 ### 1. Title
@@ -86,7 +86,7 @@ Opex sits above EBITDA. D&A sits below it. So capitalising takes the cost out of
 
 ### 12. Year one, in numbers
 Back to the €900k project, year one. EBITDA: minus €900k if you expense it, zero if you capitalise it.
-Net profit before tax: minus €900k against minus €300k. Cash out: €900k both ways. Total cost over the life: €900k both ways.
+Profit before tax: minus €900k against minus €300k. Cash out: €900k both ways. Total cost over the life: €900k both ways.
 
 ### 13. How a grid operator gets paid
 Now a different world. A regulated grid operator can't set its own prices. The regulator decides how much revenue it's allowed.
@@ -96,27 +96,28 @@ Roughly: an allowance for opex, plus depreciation on its assets, plus a return o
 Same €900k, booked two ways. As opex, the best case is you get the €900k back once, often late, sometimes cut by efficiency targets.
 As capex, it goes into the RAB. You get the €900k back as depreciation, the return of your capital. And you get paid a return on the balance that's still outstanding, the return on your capital. At Spain's 6.58% over three years, that's about €118k on top.
 
-### 15. Longer life, bigger return
+### 15. Longer life, more in total
 Stretch the regulatory life to ten years and the return grows, because the money sits in the RAB for longer.
 There's a shortcut: the total return is roughly the WACC, times the spend, times life plus one, divided by two. Here that's about €326k.
+That isn't free money. It's what the regulator pays for tying the capital up longer.
 
 ### 16. The capex bias
-That gap is the capex bias. Capitalised spend makes money; expensed spend doesn't. Regulators push back with TOTEX, which treats all spending alike, or, in Italy, by capitalising a fixed share of everything regardless of its label.
+That gap is the capex bias. Capitalised spend makes money; expensed spend doesn't. Regulators push back with TOTEX: one allowance for all spending, capitalised at a rate the regulator sets, not by the company's own labels. Britain and Italy do this. Spain moves its distributors to a TOTEX path from 2029, and Germany adds an opex adjustment in its next period.
 One caveat: the WACC isn't pure profit. It pays lenders and shareholders. The operator's real gain is only the gap between the allowed rate and what its capital actually costs.
 
 ### 17. Things that catch people out (1 of 2)
-Upkeep is never capex. Keeping an asset running is opex; only adding new capability can be capitalised, and IAS 38 says that's rare.
+Routine upkeep isn't capex. Keeping an asset running is opex. Replacing a major part can be capitalised, and for software IAS 38 says that's rare.
 You can't relabel later. Once something's been expensed, it stays expensed.
-A prepayment isn't capex either; it unwinds as the service arrives. But staff time spent building an asset can be capitalised, which is one reason companies build in-house instead of buying SaaS.
+A prepayment isn't capex either; it unwinds as the service arrives. But staff time spent building an asset can be capitalised once the project passes the development tests, which is one reason companies build in-house instead of buying SaaS.
 
 ### 18. Things that catch people out (2 of 2)
-If an asset loses its value early, what's left is written off in one hit. That's the risk of capitalising.
+If an asset loses its value early, it's written down to what it can still recover, in one hit. That's the risk of capitalising.
 Statutory accounts, tax and the regulator can each use different lives for the same asset.
 A signed contract isn't a liability until it's performed, unless it turns loss-making. And EBITDA isn't defined by IFRS, so check how each company computes it before comparing.
 
 ### 19. The one thing to remember
-Over the asset's life, total profit is the same either way. Only the timing and the line it sits on change.
-The sources are on screen and on the page: the IFRS standards, Spain's rate from CNMC Circular 8/2025, and the German software lives from StromNEV. The page is linked below if you want to move the sliders yourself.
+Over the asset's life, total cost is the same either way. Only the timing and the line it sits on change.
+The sources are on screen and on the page: the IFRS standards, Spain's rate from CNMC Circular 9/2025, and the German software lives from StromNEV. The page is linked below if you want to move the sliders yourself.
 
 ## The short (45 s, from step 5)
 
